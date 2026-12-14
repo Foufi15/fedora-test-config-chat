@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -u
+cfg=${XDG_CONFIG_HOME:-$HOME/.config}
+export XDG_CURRENT_DESKTOP=Hyprland
+systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE
+ dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE
+systemctl --user start hyprpolkitagent.service || true
+command -v mako >/dev/null && mako &
+if command -v hypridle >/dev/null && command -v hyprlock >/dev/null; then hypridle & fi
+qsbin=$(command -v qs || command -v quickshell || true)
+if [[ -n $qsbin && $(cat "$cfg/hypr/shell-mode") != fallback ]]; then
+ "$qsbin" -c fedora-minimal >>"${XDG_RUNTIME_DIR}/fedora-minimal-shell.log" 2>&1 &
+ pid=$!; sleep 3
+ if kill -0 "$pid" 2>/dev/null; then wait "$pid"; fi
+fi
+exec waybar
