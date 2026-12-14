@@ -20,7 +20,7 @@ From GNOME, as your normal user:
 
 Then log out and select Hyprland on the login screen. The `universe` repository must be enabled (the Ubuntu Desktop default).
 
-- The default mode adds two PPAs published by the DMS authors: `ppa:duxlabs/dux-repo` and `ppa:duxlabs/dms`.
+- The default mode adds two PPAs published by the DMS authors: `ppa:duxlabs/dux-repo` and `ppa:duxlabs/dms`, as given in the [official instructions](https://duxlabs.dev/docs/dms/installation). As with any PPA, its owners can ship updates to your system.
 - It also installs two community DMS plugins for the launcher, pinned to a tested commit: [Calculator](https://github.com/rochacbruno/DankCalculator) and [Web Search](https://github.com/devnullvoid/dms-web-search).
 - `./install.sh --fallback` adds no third-party repository and uses Waybar/Wofi.
 - `./install.sh --config-only` only redeploys the configuration.
@@ -63,7 +63,7 @@ Neither is overwritten by a reinstall or a rollback. The keyboard layout default
 
 ## Recovery
 
-Log into GNOME, or press Ctrl+Alt+F3, then run `./rollback.sh`. It restores the previous configuration; repeat it to go further back. `./uninstall.sh` does the same. Packages, PPAs and your personal settings stay. Backups live in `~/.local/state/fedora-minimal/`.
+Log into GNOME, or press Ctrl+Alt+F3, then run `./rollback.sh`. It restores the previous configuration; repeat it to go further back. `./uninstall.sh` does the same. Packages, PPAs and your personal settings stay. To remove a PPA, run `add-apt-repository --remove ppa:duxlabs/dms` as administrator, and the same for `ppa:duxlabs/dux-repo`. Backups live in `~/.local/state/fedora-minimal/`.
 
 `./diagnose.sh` gathers versions, missing programs and the last logs. Read its output before sharing it.
 
