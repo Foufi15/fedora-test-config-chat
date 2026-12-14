@@ -2,7 +2,7 @@
 set -u
 source /etc/os-release
 printf 'OS: %s\nDesktop: %s\n' "$PRETTY_NAME" "${XDG_CURRENT_DESKTOP:-unknown}"
-for p in Hyprland hyprctl waybar wofi qs quickshell hyprlock hypridle; do command -v "$p" || echo "Missing: $p"; done
+for p in Hyprland hyprctl dms waybar wofi hyprlock hypridle; do command -v "$p" || echo "Missing: $p"; done
 if command -v Hyprland >/dev/null; then Hyprland --version; fi
 if [[ -n ${HYPRLAND_INSTANCE_SIGNATURE:-} ]]; then hyprctl configerrors; fi
 state=${XDG_STATE_HOME:-$HOME/.local/state}/fedora-minimal

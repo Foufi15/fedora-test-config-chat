@@ -1,0 +1,41 @@
+{
+  "configVersion": 42,
+  "currentThemeName": "monochrome",
+  "currentThemeCategory": "generic",
+  "fontFamily": "Inter",
+  "iconThemeDark": "Papirus-Dark",
+  "iconThemeLight": "Papirus-Light",
+  "popupTransparency": 0.9,
+  "weatherEnabled": false,
+  "lockScreenShowWeather": false,
+  "acLockTimeout": 300,
+  "batteryLockTimeout": 300,
+  "lockBeforeSuspend": true,
+  "barConfigs": [
+    {
+      "id": "default",
+      "name": "Main Bar",
+      "enabled": true,
+      "position": 0,
+      "attachToScreenEdge": true,
+      "squareCorners": true,
+      "spacing": 0,
+      "transparency": 0.85,
+      "widgetTransparency": 0,
+      "leftWidgets": ["launcherButton", "workspaceSwitcher", "focusedWindow"],
+      "centerWidgets": [],
+      "rightWidgets": ["systemTray", "battery", "controlCenterButton", "notificationButton", "clock"]
+    }
+  ],
+  "dockConfigs": [
+    {
+      "id": "dock",
+      "name": "Dock",
+      "enabled": true,
+      "position": 1,
+      "autoHide": true,
+      "transparency": 0.85,
+      "magnification": true
+    }
+  ]
+}
