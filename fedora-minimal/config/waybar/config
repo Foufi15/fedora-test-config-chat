@@ -1,0 +1,1 @@
+{"layer":"top","height":28,"modules-left":["hyprland/workspaces"],"modules-center":["hyprland/window"],"modules-right":["network","pulseaudio","battery","clock"],"clock":{"format":"{:%H:%M}"},"network":{"format-wifi":"Wi-Fi","format-ethernet":"LAN","format-disconnected":"Offline"},"pulseaudio":{"format":"{volume}%","on-click":"pavucontrol"},"hyprland/window":{"max-length":40}}

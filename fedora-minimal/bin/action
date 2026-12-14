@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -eu
+case ${1:-} in
+ terminal) if command -v ghostty >/dev/null; then exec ghostty; else exec kitty; fi;;
+ launcher|overview|control) qsbin=$(command -v qs || command -v quickshell || true); if [[ -n $qsbin ]] && "$qsbin" -c fedora-minimal ipc call desktop "$1"; then exit; fi
+ case $1 in launcher) exec wofi --show drun;; control) exec pavucontrol;; overview) exec hyprctl dispatch workspace e+1;; esac;;
+ screenshot) grim -g "$(slurp)" - | wl-copy;;
+ *) exit 2;;
+esac
