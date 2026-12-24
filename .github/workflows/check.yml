@@ -1,21 +1,28 @@
 name: Checks
 on: [push, pull_request]
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: fedora-minimal
 jobs:
   checks:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
       - run: ./tests/check.sh
   debian:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    permissions:
-      contents: read
     strategy:
+      fail-fast: false
       matrix:
         mode: ['', --fallback]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
       - run: docker run --rm --cap-add SYS_NICE -v "$PWD":/src:ro debian:trixie /src/tests/install-debian.sh ${MODE:+"$MODE"}
