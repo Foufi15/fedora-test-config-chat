@@ -6,3 +6,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: ./tests/check.sh
+  debian:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        mode: ['', --fallback]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: docker run --rm --cap-add SYS_NICE -v "$PWD":/src:ro debian:trixie /src/tests/install-debian.sh ${MODE:+"$MODE"}
+        env:
+          MODE: ${{ matrix.mode }}

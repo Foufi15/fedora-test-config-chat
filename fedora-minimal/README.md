@@ -1,6 +1,6 @@
 # Minimal Desktop
 
-A sober, keyboard-driven Hyprland desktop for Ubuntu 26.04 and later, installed next to GNOME. Existing open source tools do the work wherever possible; this repository installs, configures and secures them.
+A sober, keyboard-driven Hyprland desktop for Ubuntu 26.04 and later and for Debian 13, installed next to GNOME. Existing open source tools do the work wherever possible; this repository installs, configures and secures them.
 
 | Need | Tool |
 |---|---|
@@ -10,6 +10,15 @@ A sober, keyboard-driven Hyprland desktop for Ubuntu 26.04 and later, installed 
 
 **Not yet validated in a real graphical session.** Try it in a VM first, with 3D acceleration enabled.
 
+# ⚠️ DEBIAN 13: THIS ENABLES BACKPORTS AND UPGRADES YOUR GRAPHICS DRIVERS
+
+> [!WARNING]
+> **Hyprland is not in Debian 13 itself, only in `trixie-backports`.** `./install.sh` enables this official Debian repository automatically if it is missing.
+>
+> **This also upgrades Mesa, the graphics drivers, for the whole system, GNOME included** (25.0 to 26.1 when tested in December 2026). `./rollback.sh` and `./uninstall.sh` do not undo it.
+
+It applies to `--fallback` too; only `--config-only` installs no package. Ubuntu is not affected.
+
 ## Install
 
 From GNOME, as your normal user:
@@ -18,14 +27,16 @@ From GNOME, as your normal user:
 ./install.sh
 ```
 
-Then log out and select Hyprland on the login screen. The `universe` repository must be enabled (the Ubuntu Desktop default).
+Then log out and select Hyprland on the login screen.
 
-- The default mode adds two PPAs published by the DMS authors: `ppa:duxlabs/dux-repo` and `ppa:duxlabs/dms`, as given in the [official instructions](https://duxlabs.dev/docs/dms/installation). As with any PPA, its owners can ship updates to your system.
+- Ubuntu: the `universe` repository must be enabled (the Ubuntu Desktop default).
+- Debian: your user must be allowed to use `sudo`. If you set a root password when installing Debian, it is not: as root, run `apt install sudo && /usr/sbin/adduser YOUR_USER sudo`, then log out and back in.
+- The default mode adds two repositories published by the DMS authors, as given in the [official instructions](https://duxlabs.dev/docs/dms/installation): `ppa:duxlabs/dux-repo` and `ppa:duxlabs/dms` on Ubuntu, `home:duxlabs-dev:dux-repo` and `home:duxlabs-dev:dms` from the openSUSE Build Service on Debian. As with any third-party repository, its owners can ship updates to your system.
 - It also installs two community DMS plugins for the launcher, pinned to a tested commit: [Calculator](https://github.com/rochacbruno/DankCalculator) and [Web Search](https://github.com/devnullvoid/dms-web-search).
 - `./install.sh --fallback` adds no third-party repository and uses Waybar/Wofi.
 - `./install.sh --config-only` only redeploys the configuration.
 
-The installer refuses live sessions and older Ubuntu releases, warns when 3D acceleration is missing, and restores the previous configuration if Hyprland rejects the new one.
+The installer refuses live sessions and unsupported releases, warns when 3D acceleration is missing, and restores the previous configuration if Hyprland rejects the new one.
 
 ## Shortcuts
 
@@ -54,7 +65,7 @@ Symbols and digits name US key positions. They are physical keys, so on AZERTY u
 
 ## Customize
 
-- Shortcuts, keyboard layout, monitors, apps per workspace: `~/.config/fedora-minimal/user.conf` on Ubuntu 26.04, `user.lua` in the same folder on 26.10. Both contain examples.
+- Shortcuts, keyboard layout, monitors, apps per workspace: `~/.config/fedora-minimal/user.conf` on Ubuntu 26.04, `user.lua` in the same folder on 26.10 and Debian 13. Both contain examples.
 - Appearance, bar, dock, wallpaper: the DMS settings window, opened from the control center.
 
 Neither is overwritten by a reinstall or a rollback. The keyboard layout defaults to French.
@@ -63,10 +74,10 @@ Neither is overwritten by a reinstall or a rollback. The keyboard layout default
 
 ## Recovery
 
-Log into GNOME, or press Ctrl+Alt+F3, then run `./rollback.sh`. It restores the previous configuration; repeat it to go further back. `./uninstall.sh` does the same. Packages, PPAs and your personal settings stay. To remove a PPA, run `add-apt-repository --remove ppa:duxlabs/dms` as administrator, and the same for `ppa:duxlabs/dux-repo`. Backups live in `~/.local/state/fedora-minimal/`.
+Log into GNOME, or press Ctrl+Alt+F3, then run `./rollback.sh`. It restores the previous configuration; repeat it to go further back. `./uninstall.sh` does the same. Packages, repositories and your personal settings stay. To remove the repositories on Ubuntu, run `add-apt-repository --remove ppa:duxlabs/dms` as administrator, and the same for `ppa:duxlabs/dux-repo`. On Debian, delete `duxlabs-*.list` and `fedora-minimal-backports.sources` from `/etc/apt/sources.list.d/`, and `duxlabs-*.asc` from `/etc/apt/keyrings/`. Backups live in `~/.local/state/fedora-minimal/`.
 
 `./diagnose.sh` gathers versions, missing programs and the last logs. Read its output before sharing it.
 
 ## Tests
 
-`./tests/check.sh` checks syntax, deployment and rollback without touching your configuration.
+`./tests/check.sh` checks syntax, deployment and rollback without touching your configuration. `./tests/install-debian.sh` runs the real installer in a disposable Debian 13 container; the command is at the top of the file.
